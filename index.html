@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品記録アプリ | Art Memory</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: 日本語の明朝体とゴシック体を使用 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Art Memory</h1>
+            <p class="subtitle">美術館・展示の記録帖</p>
+        </header>
+
+        <!-- 作品登録フォーム -->
+        <section class="form-section">
+            <h2 class="section-title">新しい作品を記録する</h2>
+            <form id="art-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="title">作品名</label>
+                        <input type="text" id="title" placeholder="例：ひまわり" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="artist">作者名</label>
+                        <input type="text" id="artist" placeholder="例：フィンセント・ファン・ゴッホ">
+                    </div>
+                    <div class="form-group">
+                        <label for="era">制作年・年代</label>
+                        <input type="text" id="era" placeholder="例：1888、江戸時代">
+                    </div>
+                    <div class="form-group">
+                        <label for="exhibition">展示名</label>
+                        <input type="text" id="exhibition" placeholder="例：ゴッホ展">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">場所</label>
+                        <input type="text" id="location" placeholder="例：東京国立近代美術館">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">見た日付</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">自由タグ（カンマ区切り）</label>
+                        <input type="text" id="tags" placeholder="例：印象派, 油彩, 黄色">
+                    </div>
+                    <div class="form-group">
+                        <label for="image">作品画像（任意）</label>
+                        <input type="file" id="image" accept="image/*">
+                    </div>
+                    <!-- 空のグループを入れてグリッドを調整するためのプレースホルダー（必要に応じて） -->
+                    <div class="form-group"></div>
+
+                    <div class="form-group full-width">
+                        <label for="memo">メモ</label>
+                        <textarea id="memo" rows="3" placeholder="作品を観た時の感想や記憶に残った言葉を自由に書いてください"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-footer">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="revisit">
+                        <span class="checkmark"></span>
+                        また見たい
+                    </label>
+                    <div class="button-group">
+                        <button type="button" id="btn-cancel" class="btn-secondary" style="display: none;">キャンセル</button>
+                        <button type="submit" id="submit-btn" class="btn-primary">記録を保存する</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 検索・フィルタセクション -->
+        <section class="filter-section">
+            <div class="search-flex">
+                <div class="search-container">
+                    <input type="text" id="search-bar" placeholder="作品名、作者、タグ、メモなどから検索...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-buttons">
+                    <button id="btn-favorite-filter" class="btn-secondary btn-small">★ また見たい</button>
+                    <button id="btn-sort" class="btn-secondary btn-small">年代順に並べ替え</button>
+                </div>
+            </div>
+            
+            <!-- タグ一覧エリア -->
+            <div id="tag-cloud" class="tag-cloud">
+                <!-- JavaScriptでタグがここに表示されます -->
+            </div>
+        </section>
+
+        <!-- 表示ステータス（作者別表示中など） -->
+        <section id="view-status-area" class="view-status-area" style="display: none;">
+            <div class="status-content">
+                <h2 id="status-title" class="status-title">作者名 の記録</h2>
+                <button id="btn-clear-filter" class="btn-text">全件表示に戻る</button>
+            </div>
+        </section>
+
+        <!-- 件数表示 -->
+        <div class="count-display">
+            <span id="result-count">登録作品：0件</span>
+        </div>
+
+        <!-- 作品カード一覧表示エリア -->
+        <section class="gallery-section">
+            <div id="art-gallery" class="gallery-grid">
+                <!-- JavaScriptで作品カードが追加されます -->
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

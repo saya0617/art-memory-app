@@ -1,0 +1,391 @@
+/* 基本設定 */
+:root {
+    --bg-color: #fdfcf9;      /* 上品な生成り */
+    --card-bg: #ffffff;      /* 白（カード） */
+    --primary-color: #2d5a27; /* 深緑 */
+    --text-color: #2c2c2c;    /* 深みのある黒 */
+    --gray-color: #9ea0a2;    /* 落ち着いたグレー */
+    --border-color: #e5e2db;  /* 境界線 */
+    --accent-red: #d9b8b8;    /* 削除用：薄い赤 */
+    --accent-gray: #e0e0e0;   /* 編集用：薄いグレー */
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.8;
+    padding: 60px 20px;
+}
+
+h1, h2, .status-title {
+    font-family: 'Noto Serif JP', serif;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--gray-color);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+/* フォームセクション */
+.form-section {
+    background-color: var(--card-bg);
+    padding: 50px; /* 余白を少し広げる */
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--primary-color);
+    display: inline-block;
+    letter-spacing: 0.1em;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3列固定 */
+    gap: 30px 25px; /* 上下左右の余白 */
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    letter-spacing: 0.05em;
+}
+
+.form-group input, 
+.form-group textarea {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #fafaf9;
+    width: 100%;
+    height: 48px; /* 入力欄の高さを統一 */
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    height: auto; /* textareaは高さ固定を解除 */
+    min-height: 100px;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.05);
+}
+
+.full-width {
+    grid-column: 1 / -1; /* 横幅いっぱい */
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--border-color);
+}
+
+/* ボタン共通 */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-secondary:hover { background-color: var(--bg-color); }
+.btn-secondary.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.btn-small {
+    font-size: 0.8rem;
+    padding: 8px 15px;
+    border-radius: 20px; /* 丸みを持たせる */
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* 検索・フィルタエリア */
+.filter-section {
+    margin-bottom: 30px;
+}
+
+.search-flex {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.search-container {
+    position: relative;
+    flex-grow: 1;
+    min-width: 280px;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 12px 45px 12px 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    font-size: 0.95rem;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-color);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* タグクラウド */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tag-filter {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    background-color: white;
+    color: var(--gray-color);
+    transition: all 0.2s;
+}
+
+.tag-filter:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.tag-filter.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ステータス表示エリア */
+.view-status-area {
+    background-color: #f2f0eb;
+    padding: 20px 30px;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.status-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-title {
+    font-size: 1.4rem;
+    color: var(--text-color);
+}
+
+.count-display {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--gray-color);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+/* 作品カード */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.art-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+    width: 100%; height: 220px;
+    background-color: #f8f7f5;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.no-image {
+    text-align: center;
+    color: #c0beb9;
+}
+
+.no-image-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.card-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+
+.card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem; margin-bottom: 8px;
+}
+
+.card-artist {
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    cursor: pointer; /* クリック可能にする */
+    display: inline-block;
+}
+
+.card-artist:hover { text-decoration: underline; }
+
+.card-era { font-size: 0.85rem; color: var(--gray-color); margin-top: 2px; }
+
+.card-details { font-size: 0.85rem; color: var(--gray-color); margin: 15px 0; }
+
+.card-memo {
+    font-size: 0.9rem; margin-bottom: 25px; flex-grow: 1;
+    color: #555; border-left: 1px solid #eee; padding-left: 15px;
+}
+
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+
+.tag {
+    font-size: 0.7rem; padding: 2px 10px;
+    border: 1px solid #eceae4; border-radius: 20px; color: var(--gray-color);
+}
+
+.card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #f9f9f9; padding-top: 20px;
+}
+
+.revisit-badge { color: #b58383; font-size: 0.75rem; font-weight: 700; }
+
+.card-actions { display: flex; gap: 8px; }
+
+.btn-edit, .btn-delete {
+    padding: 6px 14px; border-radius: 4px; font-size: 0.75rem;
+    cursor: pointer; border: none; font-weight: 500;
+}
+
+.btn-edit { background-color: var(--accent-gray); color: #666; }
+.btn-delete { background-color: var(--accent-red); color: #8c6a6a; }
+
+/* チェックボックス・レスポンシブ等は既存を継承（省略せずに書くと長いので要点のみ） */
+.checkbox-container { display: block; position: relative; padding-left: 30px; cursor: pointer; font-size: 0.9rem; color: var(--primary-color); }
+.checkbox-container input { position: absolute; opacity: 0; }
+.checkmark { position: absolute; top: 2px; left: 0; height: 18px; width: 18px; background-color: #fff; border: 1px solid var(--border-color); }
+.checkbox-container input:checked ~ .checkmark { background-color: var(--primary-color); }
+.checkmark:after { content: ""; position: absolute; display: none; }
+.checkbox-container input:checked ~ .checkmark:after { display: block; }
+.checkbox-container .checkmark:after { left: 6px; top: 2px; width: 4px; height: 8px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+.divider { border: 0; height: 1px; background-color: var(--border-color); margin: 50px 0; }
+
+@media (max-width: 600px) {
+    body { padding: 40px 15px; }
+    header h1 { font-size: 2.2rem; }
+    .form-section { padding: 25px; }
+    .form-grid {
+        grid-template-columns: 1fr; /* モバイルでは1列に */
+        gap: 20px;
+    }
+    .search-flex { flex-direction: column; align-items: stretch; }
+}
